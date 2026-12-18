@@ -1,0 +1,449 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Vibe Chat - AI Chatbot</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <div class="app-shell">
+
+        <!-- =====================================
+             SIDEBAR
+        ====================================== -->
+
+        <aside class="sidebar" id="sidebar">
+
+            <!-- BRAND -->
+
+            <div class="brand">
+
+                <div class="brand-logo brand-mark">
+                    V
+                </div>
+
+                <div class="brand-text">
+                    <h2>Vibe Chat</h2>
+                    <span>AI Assistant</span>
+                </div>
+
+            </div>
+
+
+            <!-- NEW CHAT -->
+
+            <div class="sidebar-top">
+
+                <button class="new-chat-btn new-chat" id="newChat">
+                    <span class="new-chat-icon">＋</span>
+                    <span>New Conversation</span>
+                </button>
+
+            </div>
+
+
+            <!-- WORKSPACE -->
+
+            <div class="sidebar-section">
+
+                <div class="section-heading side-label">
+                    WORKSPACE
+                </div>
+
+                <button class="sidebar-btn side-action" id="statsBtn">
+                    <span class="sidebar-icon side-icon">▦</span>
+                    <span>Statistics</span>
+                </button>
+
+                <button class="sidebar-btn side-action" id="settingsBtn">
+                    <span class="sidebar-icon side-icon">⚙</span>
+                    <span>AI Settings</span>
+                </button>
+
+                <button class="sidebar-btn side-action danger-btn" id="clearBtn">
+                    <span class="sidebar-icon side-icon">⌫</span>
+                    <span>Clear All Chats</span>
+                </button>
+
+            </div>
+
+
+            <!-- BACKUP & RESTORE BUTTONS -->
+
+            <div id="backupControlsContainer"></div>
+
+
+            <!-- CONVERSATION HISTORY -->
+
+            <div class="history-area">
+
+                <div class="history-header history-head">
+
+                    <span class="section-heading side-label">
+                        RECENT CHATS
+                    </span>
+
+                    <span class="chat-count count" id="chatCount">
+                        0
+                    </span>
+
+                </div>
+
+
+                <!-- SEARCH -->
+
+                <div class="search-box search-wrap">
+
+                    <span class="search-icon">⌕</span>
+
+                    <input
+                        type="text"
+                        class="search"
+                        id="searchInput"
+                        placeholder="Search conversations..."
+                        autocomplete="off"
+                    >
+
+                </div>
+
+
+                <!-- CONVERSATION LIST -->
+
+                <div class="conversation-list" id="conversationList">
+
+                    <!-- Conversations are added by app.js -->
+
+                </div>
+
+            </div>
+
+
+            <!-- SIDEBAR BOTTOM -->
+
+            <div class="sidebar-bottom">
+
+                <div class="model-selector-wrap">
+
+                    <label for="modelSelect">
+                        AI MODEL
+                    </label>
+
+                    <div class="model-select-wrapper">
+
+                        <select class="model-tag" id="modelSelect">
+                            <option value="">Loading models...</option>
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <div class="sidebar-footer connection-info">
+
+                    <span class="status-dot online-dot"></span>
+
+                    <div>
+                        <span class="connection-title">AI System</span>
+                        <small>Online</small>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <!-- =====================================
+             MAIN CONTENT
+        ====================================== -->
+
+        <main class="main-content main-panel">
+
+
+            <!-- TOPBAR -->
+
+            <header class="topbar">
+
+                <div class="topbar-left">
+
+                    <button
+                        class="menu-btn mobile-menu"
+                        id="menuBtn"
+                        title="Open Sidebar"
+                        aria-label="Open sidebar"
+                    >
+                        ☰
+                    </button>
+
+
+                    <div class="header-title conversation-heading" id="headerTitle">
+
+                        <span class="top-title">
+                            New Conversation
+                        </span>
+
+                        <span class="top-subtitle">
+                            <span class="online-dot"></span>
+                            AI Assistant
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- TOPBAR ACTIONS -->
+
+                <div class="topbar-actions top-actions">
+
+                    <button
+                        class="topbar-btn icon-btn"
+                        id="usageBtn"
+                        title="Token Usage"
+                        aria-label="Token usage"
+                    >
+                        ◷
+                    </button>
+
+                    <button
+                        class="topbar-btn icon-btn"
+                        id="exportBtn"
+                        title="Export Conversation"
+                        aria-label="Export conversation"
+                    >
+                        ↓
+                    </button>
+
+                    <button
+                        class="topbar-btn icon-btn"
+                        id="renameBtn"
+                        title="Rename Conversation"
+                        aria-label="Rename conversation"
+                    >
+                        ✎
+                    </button>
+
+                </div>
+
+            </header>
+
+
+            <!-- =====================================
+                 CHAT AREA
+            ====================================== -->
+
+            <section class="chat-area" id="chatArea">
+
+
+                <!-- WELCOME SCREEN -->
+
+                <div class="welcome-screen welcome" id="welcome">
+
+                    <div class="welcome-icon">
+                        <span>✨</span>
+                    </div>
+
+
+                    <div class="eyebrow">
+                        <span class="eyebrow-line"></span>
+                        YOUR AI ASSISTANT
+                        <span class="eyebrow-line"></span>
+                    </div>
+
+
+                    <h1>
+                        What can I help you with?
+                    </h1>
+
+
+                    <p class="welcome-description">
+                        Ask anything, explore ideas, write code,
+                        or start a conversation. Your AI assistant
+                        is ready to help.
+                    </p>
+
+
+                    <!-- SUGGESTIONS -->
+
+                    <div class="welcome-suggestions suggestions">
+
+
+                        <button class="suggestion-card suggestion">
+
+                            <span class="suggestion-icon">💡</span>
+
+                            <div>
+                                <strong>Explain something</strong>
+                                <small>Learn a new topic</small>
+                            </div>
+
+                            <span class="suggestion-arrow">→</span>
+
+                        </button>
+
+
+                        <button class="suggestion-card suggestion">
+
+                            <span class="suggestion-icon">💻</span>
+
+                            <div>
+                                <strong>Write code</strong>
+                                <small>Get programming help</small>
+                            </div>
+
+                            <span class="suggestion-arrow">→</span>
+
+                        </button>
+
+
+                        <button class="suggestion-card suggestion">
+
+                            <span class="suggestion-icon">✍️</span>
+
+                            <div>
+                                <strong>Write something</strong>
+                                <small>Create content and ideas</small>
+                            </div>
+
+                            <span class="suggestion-arrow">→</span>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- MESSAGES -->
+
+                <div class="messages" id="messages">
+
+                    <!-- Chat messages are added by app.js -->
+
+                </div>
+
+            </section>
+
+
+            <!-- =====================================
+                 MESSAGE COMPOSER
+            ====================================== -->
+
+            <footer class="composer-area composer-wrap">
+
+                <div class="composer-box composer">
+
+                    <textarea
+                        id="messageInput"
+                        placeholder="Message Vibe Chat..."
+                        rows="1"
+                        aria-label="Write your message"
+                    ></textarea>
+
+
+                    <div class="composer-bottom">
+
+                        <div class="composer-hint">
+                            <span>AI can make mistakes. Check important information.</span>
+                        </div>
+
+
+                        <button
+                            class="send-btn"
+                            id="sendBtn"
+                            title="Send Message"
+                            aria-label="Send message"
+                        >
+                            ↑
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div class="disclaimer">
+                    Powered by AI · Your conversations are saved in your workspace.
+                </div>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- =====================================
+         MODAL
+    ====================================== -->
+
+    <div class="modal-overlay modal-backdrop" id="modal">
+
+        <div class="modal-container modal">
+
+            <div class="modal-header">
+
+                <h2 id="modalTitle">
+                    Modal Title
+                </h2>
+
+                <button
+                    class="modal-close"
+                    id="modalClose"
+                    title="Close"
+                    aria-label="Close modal"
+                >
+                    ×
+                </button>
+
+            </div>
+
+
+            <div class="modal-body" id="modalBody">
+
+                <!-- Modal content is added by app.js -->
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================
+         HIDDEN FILE INPUTS
+    ====================================== -->
+
+    <input
+        type="file"
+        id="importFile"
+        accept=".txt"
+        hidden
+    >
+
+
+    <!-- =====================================
+         JAVASCRIPT
+    ====================================== -->
+
+    <script src="/static/app.js"></script>
+
+</body>
+
+</html>

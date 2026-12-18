@@ -46,3 +46,31 @@ desktop.ini
 # Temporary files
 *.tmp
 *.bak
+
+exports/
+
+# Environment variables
+.env
+.env.*
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environment
+.venv/
+venv/
+
+# IDE
+.vscode/
+
+# Logs
+logs/
+*.log
+
+# Database backups
+exports/*.dump
+
+# Temporary files
+*.tmp
