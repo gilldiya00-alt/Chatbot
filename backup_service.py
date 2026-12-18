@@ -16,13 +16,8 @@ BASE_DIR = Path(__file__).resolve().parent
 
 load_dotenv(BASE_DIR / ".env", override=True)
 
-PG_DUMP = Path(
-    r"C:\Program Files\PostgreSQL\18\bin\pg_dump.exe"
-)
-
-PG_RESTORE = Path(
-    r"C:\Program Files\PostgreSQL\18\bin\pg_restore.exe"
-)
+PG_DUMP = Path("/usr/bin/pg_dump")
+PG_RESTORE = Path("/usr/bin/pg_restore")
 
 BACKUP_DIR = BASE_DIR / "exports"
 BACKUP_DIR.mkdir(parents=True, exist_ok=True)
