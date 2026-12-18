@@ -1,0 +1,22 @@
+services:
+  chatbot:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    image: diya-chatbot:latest
+    container_name: diya-chatbot
+
+    network_mode: host
+
+    env_file:
+      - .env
+
+    environment:
+      PYTHONUNBUFFERED: "1"
+
+    volumes:
+      - ./exports:/app/exports
+      - ./logs:/app/logs
+
+    restart: unless-stopped

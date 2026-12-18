@@ -14,7 +14,7 @@ let defaultModel = null;
 // ==================================================
 
 const api = async (url, options = {}) => {
-    const response = await fetch(url, options);
+    const response = await fetch('/chatbot' + url, options);
     const type = response.headers.get('content-type') || '';
 
     if (!response.ok) {
@@ -577,7 +577,7 @@ async function sendMessage() {
 
     try {
         const response = await fetch(
-            `/api/conversations/${activeId}/messages`,
+            `/chatbot/api/conversations/${activeId}/messages`,
             json('POST', {
                 content: messageText,
                 model: selectedModel
